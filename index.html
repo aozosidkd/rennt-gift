@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rent gifts — Marketapp Rental Style</title>
+  <script src="https://unpkg.com/@tonconnect/ui@latest/dist/tonconnect-ui.min.js"></script>
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --surface: #121722;
+      --surface-2: #182030;
+      --accent: #0098ea;
+      --accent-hover: #0082c9;
+      --text: #f1f5f9;
+      --muted: #8b9bb4;
+      --border: rgba(255, 255, 255, 0.08);
+      --info-bg: rgba(0, 152, 234, 0.14);
+      --info-border: rgba(0, 152, 234, 0.45);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 64px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(11, 14, 20, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #0098ea, #38bdf8);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      color: #fff;
+      font-size: 16px;
+    }
+    .brand h1 { font-size: 16px; }
+    .brand small { color: var(--muted); font-size: 11px; display: block; }
+
+    .header-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .btn-ghost {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-ghost.active-state {
+      border-color: rgba(16, 185, 129, 0.5);
+      color: #6ee7b7;
+    }
+
+    .container { max-width: 1100px; margin: 0 auto; padding: 14px 16px; }
+
+    .top-nav {
+      display: flex;
+      gap: 16px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+
+    .nav-link {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      padding-bottom: 6px;
+      border-bottom: 2px solid transparent;
+    }
+
+    .nav-link.active {
+      color: var(--text);
+      border-bottom-color: var(--accent);
+    }
+
+    .cat-tabs {
+      display: flex;
+      gap: 14px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .cat-tab {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 6px 2px;
+      border-bottom: 2px solid transparent;
+    }
+
+    .cat-tab.active {
+      color: #38bdf8;
+      border-bottom-color: #38bdf8;
+    }
+
+    .banner {
+      background: var(--info-bg);
+      border: 1px solid var(--info-border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    .banner-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 15px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .badge-new {
+      background: var(--accent);
+      color: #fff;
+      font-size: 10px;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+
+    .banner p { font-size: 12px; color: #cbd5e1; line-height: 1.5; }
+
+    .controls-bar {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .search-box, .select-box {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .view-switch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .mode-toggle {
+      display: inline-flex;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .mode-btn {
+      background: transparent;
+      color: var(--muted);
+      border: none;
+      border-radius: 7px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .mode-btn.active {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    /* وضع الصفوف فوق بعض (List) */
+    .items-container.list-mode {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .items-container.list-mode .item-row {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: grid;
+      grid-template-columns: 44px 1fr auto auto;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .items-container.list-mode .thumb-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      font-size: 22px;
+    }
+
+    /* وضع المربعات جنب بعض (Grid) */
+    .items-container.grid-mode {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 12px;
+    }
+
+    .items-container.grid-mode .item-row {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .items-container.grid-mode .thumb-box {
+      width: 100%;
+      height: 120px;
+      border-radius: 10px;
+      font-size: 44px;
+    }
+
+    .thumb-box {
+      background: var(--surface-2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .thumb-box img { width: 100%; height: 100%; object-fit: cover; }
+
+    .item-name {
+      font-size: 14px;
+      font-weight: 700;
+      direction: ltr;
+      text-align: right;
+    }
+
+    .item-sub {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .price-col { text-align: left; }
+    .ton-price { font-size: 13px; font-weight: 800; color: #38bdf8; }
+    .days-txt { font-size: 11px; color: var(--muted); }
+
+    .rent-action {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 9px;
+      padding: 8px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .rent-action:hover { background: var(--accent-hover); }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .panel h2 { font-size: 16px; margin-bottom: 6px; }
+    .panel p { font-size: 12px; color: var(--muted); line-height: 1.6; }
+
+    .input-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+    .input-field {
+      flex: 1;
+      min-width: 220px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      direction: ltr;
+      text-align: left;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .link-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12px;
+      color: #7dd3fc;
+      direction: ltr;
+      text-align: left;
+      word-break: break-all;
+      margin: 10px 0;
+    }
+
+    .rented-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-top: 10px;
+    }
+
+    .toast {
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: #a7f3d0;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 12px;
+      margin-bottom: 12px;
+      display: none;
+    }
+
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <div class="logo">R</div>
+      <div>
+        <h1>Rent gifts</h1>
+        <small>تأجير مقتنيات ويوزرات وأرقام TON</small>
+      </div>
+    </div>
+
+    <div class="header-right">
+      <button id="fragment-btn" class="btn-ghost" onclick="switchSection('fragment')">Fragment: غير مسجل</button>
+      <div id="ton-connect-btn"></div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="toast" class="toast"></div>
+
+    <div class="top-nav">
+      <button class="nav-link active" data-section="market">Rent Market</button>
+      <button class="nav-link" data-section="rented">My Rented</button>
+      <button class="nav-link" data-section="fragment">Fragment</button>
+    </div>
+
+    <section id="sec-market">
+      <div class="cat-tabs">
+        <button class="cat-tab active" data-cat="gifts" onclick="setCategory('gifts')">Gifts</button>
+        <button class="cat-tab" data-cat="usernames" onclick="setCategory('usernames')">Usernames</button>
+        <button class="cat-tab" data-cat="numbers" onclick="setCategory('numbers')">Numbers</button>
+      </div>
+
+      <div class="banner">
+        <div class="banner-title">
+          <span id="banner-heading">Gifts Rental</span>
+          <span class="badge-new">+0.20 TON</span>
+        </div>
+        <p id="banner-desc">
+          اختر هدية أو يوزر أو رقم للإيجار مع إضافة 0.20 TON تلقائياً وتحويل المبلغ لمحفظتك مباشرة.
+        </p>
+      </div>
+
+      <div class="controls-bar">
+        <input id="search-input" type="text" class="search-box" placeholder="ابحث بالاسم أو اليوزر أو الرقم..." />
+        <select id="sort-select" class="select-box" onchange="renderItems()">
+          <option value="default">الترتيب الافتراضي</option>
+          <option value="low">الأقل سعراً</option>
+          <option value="high">الأعلى سعراً</option>
+        </select>
+      </div>
+
+      <div class="view-switch-row">
+        <span style="font-size:12px; color:var(--muted);">طريقة عرض العناصر:</span>
+        <div class="mode-toggle">
+          <button id="btn-grid" class="mode-btn active" onclick="setDisplayMode('grid')">مربعات</button>
+          <button id="btn-list" class="mode-btn" onclick="setDisplayMode('list')">صفوف فوق بعض</button>
+        </div>
+      </div>
+
+      <div id="items-container" class="items-container grid-mode"></div>
+    </section>
+
+    <section id="sec-rented" class="hidden">
+      <div class="panel">
+        <h2>رابط تيليقرام لربط المقتنى / اليوزر (Open Telegram)</h2>
+        <p>أدخل رابط تيليقرام الخاص بالطلب ليُحفظ وتفتحه مباشرة من هنا.</p>
+
+        <div class="input-row">
+          <input id="tg-link-input" type="text" class="input-field" placeholder="https://t.me/oauth?startapp=..." />
+          <button class="btn-primary" onclick="saveTgLink()">حفظ الرابط</button>
+        </div>
+
+        <div id="tg-link-preview" class="link-box">لم يتم تعيين رابط تيليقرام بعد</div>
+
+        <div class="input-row">
+          <a id="open-tg-link" href="#" target="_blank" class="btn-primary" style="flex:1;">Open Telegram</a>
+          <button class="btn-ghost" onclick="copyTgLink()" style="flex:1;">نسخ الرابط</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>سجل العناصر المستأجرة (My Rented)</h2>
+        <div id="rented-container"></div>
+      </div>
+    </section>
+
+    <section id="sec-fragment" class="hidden">
+      <div class="panel">
+        <h2>حفظ جلسة / حساب Fragment</h2>
+        <p>احفظ يوزر أو معرف Fragment الخاص بك ليبقى ظاهراً ومحفوظاً.</p>
+
+        <div class="input-row">
+          <input id="fragment-input" type="text" class="input-field" placeholder="@username أو Fragment ID" />
+          <button class="btn-primary" onclick="saveFragment()">حفظ Fragment</button>
+        </div>
+
+        <div id="fragment-preview" class="link-box">لا يوجد حساب Fragment محفوظ حالياً.</div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const MY_WALLET = "UQCAu1DJQB8LzbnbPf_fHFDhVqSkHmGAKes39rA2VlxWwMej";
+    const MARKUP_TON = 0.20;
+
+    const KEYS = {
+      RENTED: "rent_gifts_marketapp_rented_v1",
+      FRAGMENT: "rent_gifts_marketapp_fragment_v1",
+      TG_LINK: "rent_gifts_marketapp_tglink_v1",
+      MODE: "rent_gifts_marketapp_mode_v1"
+    };
+
+    const tonConnectUI = new TON_CONNECT_UI.TonConnectUI({
+      manifestUrl: "https://ton-connect.github.io/demo-dapp-with-wallet/tonconnect-manifest.json",
+      buttonRootId: "ton-connect-btn"
+    });
+
+    let currentCategory = "gifts";
+    let displayMode = localStorage.getItem(KEYS.MODE) || "grid";
+
+    let dataSets = {
+      gifts: [
+        { id: "g1", name: "Santa Hat #15862", basePrice: 1.2, days: 2, emoji: "🎅", image: "" },
+        { id: "g2", name: "Jolly Chimp #43326", basePrice: 1.8, days: 10, emoji: "🐒", image: "" },
+        { id: "g3", name: "Snoop Cigar #116997", basePrice: 2.5, days: 5, emoji: "🚬", image: "" },
+        { id: "g4", name: "Input Key #59011", basePrice: 1.4, days: 3, emoji: "🔑", image: "" },
+        { id: "g5", name: "Plush Pepe #402", basePrice: 4.5, days: 7, emoji: "🐸", image: "" },
+        { id: "g6", name: "Durov's Cap #118", basePrice: 6.0, days: 14, emoji: "🧢", image: "" }
+      ],
+      usernames: [
+        { id: "u1", name: "@vip_rent", basePrice: 10.0, days: 7, emoji: "💎", image: "" },
+        { id: "u2", name: "@ton_vault", basePrice: 8.5, days: 14, emoji: "⚡", image: "" },
+        { id: "u3", name: "@gift_desk", basePrice: 6.5, days: 7, emoji: "🎁", image: "" },
+        { id: "u4", name: "@star_club", basePrice: 12.0, days: 30, emoji: "⭐", image: "" }
+      ],
+      numbers: [
+        { id: "n1", name: "+888 0900 1122", basePrice: 14.0, days: 7, emoji: "📱", image: "" },
+        { id: "n2", name: "+888 0777 5544", basePrice: 18.0, days: 14, emoji: "🔢", image: "" },
+        { id: "n3", name: "+888 0555 9900", basePrice: 11.5, days: 5, emoji: "☎️", image: "" }
+      ]
+    };
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.style.display = "block";
+      setTimeout(() => { el.style.display = "none"; }, 4000);
+    }
+
+    async function fetchLiveGifts() {
+      try {
+        const res = await fetch("https://tonapi.io/v2/nfts/collections/EQCA14o1-VWhS2efqoh_9M1b_A9DtKTuoqfmkn83AbJzwnPi/items?limit=24");
+        const data = await res.json();
+        if (data && Array.isArray(data.nft_items) && data.nft_items.length > 0) {
+          dataSets.gifts = data.nft_items.map((item, idx) => {
+            const meta = item.metadata || {};
+            const previews = item.previews || [];
+            const image = previews.length ? previews[previews.length - 1].url : (meta.image || "");
+            const basePrice = item.sale && item.sale.price
+              ? Number(item.sale.price.value) / 1e9
+              : Number((1.5 + (idx % 6) * 0.8).toFixed(2));
+            return {
+              id: item.address || `gift-${idx}`,
+              name: meta.name || `Gift #${item.index}`,
+              basePrice,
+              days: 7,
+              emoji: "🎁",
+              image
+            };
+          });
+          renderItems();
+        }
+      } catch {}
+    }
+
+    function setCategory(cat) {
+      currentCategory = cat;
+      document.querySelectorAll(".cat-tab").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.cat === cat);
+      });
+
+      const heading = document.getElementById("banner-heading");
+      const desc = document.getElementById("banner-desc");
+
+      if (cat === "gifts") {
+        heading.textContent = "Gifts Rental";
+        desc.textContent = "هدايا ومقتنيات تيليقرام مع إضافة +0.20 TON وتحويل مباشر لمحفظتك.";
+      } else if (cat === "usernames") {
+        heading.textContent = "Usernames Rental";
+        desc.textContent = "يوزرات تيليقرام للإيجار مع إضافة +0.20 TON وتحويل مباشر لمحفظتك.";
+      } else {
+        heading.textContent = "Numbers Rental";
+        desc.textContent = "أرقام تيليقرام للإيجار مع إضافة +0.20 TON وتحويل مباشر لمحفظتك.";
+      }
+
+      renderItems();
+    }
+
+    function setDisplayMode(mode) {
+      displayMode = mode;
+      localStorage.setItem(KEYS.MODE, mode);
+      const container = document.getElementById("items-container");
+      container.classList.toggle("grid-mode", mode === "grid");
+      container.classList.toggle("list-mode", mode === "list");
+      document.getElementById("btn-grid").classList.toggle("active", mode === "grid");
+      document.getElementById("btn-list").classList.toggle("active", mode === "list");
+    }
+
+    function renderItems() {
+      const q = document.getElementById("search-input").value.trim().toLowerCase();
+      const sort = document.getElementById("sort-select").value;
+      const container = document.getElementById("items-container");
+
+      let list = (dataSets[currentCategory] || []).map(item => ({
+        ...item,
+        totalTon: Number((Number(item.basePrice) + MARKUP_TON).toFixed(2))
+      }));
+
+      if (q) {
+        list = list.filter(item => item.name.toLowerCase().includes(q));
+      }
+
+      if (sort === "low") list.sort((a, b) => a.totalTon - b.totalTon);
+      if (sort === "high") list.sort((a, b) => b.totalTon - a.totalTon);
+
+      container.innerHTML = list.map(item => `
+        <div class="item-row">
+          <div class="thumb-box">
+            ${item.image ? `<img src="${item.image}" alt="${item.name}" loading="lazy" />` : `<span>${item.emoji}</span>`}
+          </div>
+          <div>
+            <div class="item-name">${item.name}</div>
+            <div class="item-sub">القسم: ${currentCategory}</div>
+          </div>
+          <div class="price-col">
+            <div class="ton-price">💎 ${item.totalTon} TON</div>
+            <div class="days-txt">Days: ${item.days}</div>
+          </div>
+          <button class="rent-action" onclick="rentNow('${item.id}')">استئجار</button>
+        </div>
+      `).join("");
+    }
+
+    async function rentNow(id) {
+      const list = (dataSets[currentCategory] || []).map(item => ({
+        ...item,
+        totalTon: Number((Number(item.basePrice) + MARKUP_TON).toFixed(2))
+      }));
+      const target = list.find(x => x.id === id);
+      if (!target) return;
+
+      if (!tonConnectUI.account) {
+        showToast("اربط محفظة TON أولاً من الزر بالأعلى.");
+        await tonConnectUI.openModal();
+        return;
+      }
+
+      const nano = Math.round(target.totalTon * 1e9).toString();
+      try {
+        await tonConnectUI.sendTransaction({
+          validUntil: Math.floor(Date.now() / 1000) + 300,
+          messages: [{ address: MY_WALLET, amount: nano }]
+        });
+      } catch {
+        showToast("تم إلغاء أو رفض المعاملة.");
+        return;
+      }
+
+      const rented = getRented();
+      rented.unshift({
+        orderId: "ORD-" + Date.now().toString().slice(-6),
+        name: target.name,
+        category: currentCategory,
+        priceTon: target.totalTon,
+        days: target.days,
+        tgLink: localStorage.getItem(KEYS.TG_LINK) || "",
+        date: new Date().toLocaleString("ar-SA")
+      });
+      localStorage.setItem(KEYS.RENTED, JSON.stringify(rented));
+      renderRented();
+      switchSection("rented");
+      showToast(`تم تأجير ${target.name} بقيمة ${target.totalTon} TON.`);
+    }
+
+    function getRented() {
+      try { return JSON.parse(localStorage.getItem(KEYS.RENTED) || "[]"); }
+      catch { return []; }
+    }
+
+    function renderRented() {
+      const box = document.getElementById("rented-container");
+      const list = getRented();
+      if (!list.length) {
+        box.innerHTML = `<p style="margin-top:8px;">لا توجد طلبات مستأجرة بعد.</p>`;
+        return;
+      }
+      box.innerHTML = list.map((r, i) => `
+        <div class="rented-card">
+          <div style="display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+            <strong>${r.name} — <span style="color:#38bdf8;">${r.priceTon} TON</span></strong>
+            <span style="font-size:11px; color:#6ee7b7;">${r.orderId}</span>
+          </div>
+          <div style="font-size:11px; color:var(--muted); margin-top:4px;">${r.date} • ${r.days} أيام</div>
+          <div class="link-box">${r.tgLink || "لم يتم ربط رابط تيليقرام بعد"}</div>
+          <div class="input-row">
+            ${r.tgLink ? `<a href="${r.tgLink}" target="_blank" class="btn-primary" style="flex:1;">Open Telegram</a>` : ""}
+            <button class="btn-ghost" onclick="editOrderLink(${i})" style="flex:1;">تعديل الرابط</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function editOrderLink(index) {
+      const list = getRented();
+      const updated = prompt("الصق رابط تيليقرام للطلب:", list[index].tgLink || "https://t.me/oauth?startapp=");
+      if (updated !== null) {
+        list[index].tgLink = updated.trim();
+        localStorage.setItem(KEYS.RENTED, JSON.stringify(list));
+        localStorage.setItem(KEYS.TG_LINK, list[index].tgLink);
+        syncTgLinkUI();
+        renderRented();
+      }
+    }
+
+    function saveTgLink() {
+      const val = document.getElementById("tg-link-input").value.trim();
+      if (!val) return showToast("أدخل رابط تيليقرام أولاً.");
+      localStorage.setItem(KEYS.TG_LINK, val);
+      const list = getRented();
+      if (list.length) {
+        list[0].tgLink = val;
+        localStorage.setItem(KEYS.RENTED, JSON.stringify(list));
+      }
+      syncTgLinkUI();
+      renderRented();
+      showToast("تم حفظ رابط تيليقرام.");
+    }
+
+    function syncTgLinkUI() {
+      const link = localStorage.getItem(KEYS.TG_LINK) || "";
+      document.getElementById("tg-link-input").value = link;
+      document.getElementById("tg-link-preview").textContent = link || "لم يتم تعيين رابط تيليقرام بعد";
+      document.getElementById("open-tg-link").href = link || "#";
+    }
+
+    function copyTgLink() {
+      const link = localStorage.getItem(KEYS.TG_LINK) || "";
+      if (!link) return showToast("لا يوجد رابط لنسخه.");
+      navigator.clipboard?.writeText(link);
+      showToast("تم نسخ الرابط.");
+    }
+
+    function saveFragment() {
+      const val = document.getElementById("fragment-input").value.trim();
+      if (!val) return showToast("أدخل يوزر أو معرف Fragment.");
+      localStorage.setItem(KEYS.FRAGMENT, val);
+      syncFragmentUI();
+      showToast("تم حفظ بيانات Fragment.");
+    }
+
+    function syncFragmentUI() {
+      const val = localStorage.getItem(KEYS.FRAGMENT) || "";
+      document.getElementById("fragment-input").value = val;
+      document.getElementById("fragment-preview").textContent = val
+        ? `الحساب المحفوظ عبر Fragment: ${val}`
+        : "لا يوجد حساب Fragment محفوظ حالياً.";
+      const btn = document.getElementById("fragment-btn");
+      btn.textContent = val ? `Fragment: ${val}` : "Fragment: غير مسجل";
+      btn.classList.toggle("active-state", Boolean(val));
+    }
+
+    function switchSection(sec) {
+      document.querySelectorAll(".nav-link").forEach(b => b.classList.toggle("active", b.dataset.section === sec));
+      ["market", "rented", "fragment"].forEach(s => {
+        document.getElementById(`sec-${s}`).classList.toggle("hidden", s !== sec);
+      });
+    }
+
+    document.getElementById("search-input").addEventListener("input", renderItems);
+    document.querySelectorAll(".nav-link").forEach(btn => {
+      btn.addEventListener("click", () => switchSection(btn.dataset.section));
+    });
+
+    setDisplayMode(displayMode);
+    renderItems();
+    fetchLiveGifts();
+    syncTgLinkUI();
+    renderRented();
+    syncFragmentUI();
+  </script>
+</body>
+</html>
